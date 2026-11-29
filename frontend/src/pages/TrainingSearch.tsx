@@ -43,7 +43,7 @@ export const TrainingSearch = () => {
 
   return (
     <div>
-      <div className="m-2 rounded-[2%] border-[0.1rem] border-[rgba(0,0,0,0.2)] p-[10px]">
+      <div className="m-2 p-[10px]">
         <div className="m-[5px] flex justify-center px-[5%]">
           {partDataList.map((part) => (
             <PartRadioButton

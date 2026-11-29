@@ -81,6 +81,11 @@ export const Login = () => {
         }
       }
 
+      const viewport = document.querySelector<HTMLMetaElement>('meta[name="viewport"]')
+      if (viewport) {
+        viewport.content = 'width=device-width, initial-scale=1.0'
+      }
+
       navigate('/training-home', { replace: true })
     } catch {
       console.error('Login request failed.')
