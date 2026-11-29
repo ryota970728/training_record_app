@@ -1,23 +1,49 @@
 import { useNavigate } from "react-router-dom"
-import style from "./style/Footer.module.css"
+import recordImg from "../assets/record.png"
+import referenceImg from "../assets/reference.png"
+import searchImg from "../assets/search.png"
 
 export const Footer = () => {
   const navigate = useNavigate()
 
   return (
-    <footer className={style.recordFooterContainer}>
-      <button onClick={() => navigate('/training-home')} className={style.footerItem}>
-        <div className={style.linkImg + ' ' + style.recordImg} />
-        <span className={style.titleText}>ホーム</span>
+    <footer className="flex justify-around border-t border-black/20 bg-[#df5656] pt-[2px]">
+      <button
+        onClick={() => navigate('/training-home')}
+        className="flex cursor-pointer flex-col items-center border-0 bg-transparent p-0 font-[inherit] text-inherit outline-none appearance-none"
+      >
+        <img
+          src={recordImg}
+          alt=""
+          className="m-auto h-[30px] w-[30px] border-0 object-contain"
+        />
+        <span className="text-[10px] text-white">ホーム</span>
       </button>
+
       {/* <button onClick={() => navigate('/training-record')}>トレーニング記録</button> */}
-      <button onClick={() => navigate('/training-reference')} className={style.footerItem}>
-      <div className={style.linkImg + ' ' + style.referenceImg} />
-        <span className={style.titleText}>記録一覧</span>
+
+      <button
+        onClick={() => navigate('/training-reference')}
+        className="flex cursor-pointer flex-col items-center border-0 bg-transparent p-0 font-[inherit] text-inherit outline-none appearance-none"
+      >
+        <img
+          src={referenceImg}
+          alt=""
+          className="m-auto h-[30px] w-[30px] border-0 object-contain"
+        />
+        <span className="text-[10px] text-white">記録一覧</span>
       </button>
-      <button onClick={() => navigate('/training-search')} className={style.footerItem}>
-        <div className={style.linkImg + ' ' + style.searchImg} />
-        <span className={style.titleText}>検索</span>
+
+      <button
+        onClick={() => navigate('/training-search')}
+        className="flex cursor-pointer flex-col items-center border-0 bg-transparent p-0 font-[inherit] text-inherit outline-none appearance-none"
+      >
+        <img
+          src={searchImg}
+          alt=""
+          className="m-auto h-[30px] w-[30px] border-0 object-contain"
+        />
+        <span className="text-[10px] text-white">検索</span>
       </button>
     </footer>
   )

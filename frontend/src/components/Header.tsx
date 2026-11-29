@@ -1,8 +1,6 @@
-
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../features/auth/useAuth'
-import style from './style/Header.module.css'
 
 export const Header = () => {
   const { signOut } = useAuth()
@@ -11,11 +9,14 @@ export const Header = () => {
   const [logoutError, setLogoutError] = useState<string | null>(null)
 
   return (
-    <header className={style.headerContainer}>
-      <div className={style.headerContent}>
-        <div className={style.headerTitle}>トレーニング記録</div>
+    <header className="relative flex min-h-[5vh] flex-col justify-center">
+      <div className="mx-auto flex min-h-[5vh] w-full max-w-[1126px] items-center justify-between gap-3 box-border px-4 max-[360px]:px-[10px]">
+        <div className="min-w-0 text-left font-bold [overflow-wrap:anywhere]">
+          トレーニング記録
+        </div>
+
         <button
-          className={style.logoutButton}
+          className="flex-none cursor-pointer whitespace-nowrap rounded border border-white/80 bg-transparent px-3 py-[6px] font-[inherit] text-inherit font-bold hover:enabled:bg-white/15 disabled:cursor-wait disabled:opacity-70 max-[360px]:px-2"
           type="button"
           disabled={isSigningOut}
           onClick={async () => {
@@ -42,8 +43,12 @@ export const Header = () => {
           {isSigningOut ? 'ログアウト中...' : 'ログアウト'}
         </button>
       </div>
+
       {logoutError && (
-        <p className={style.logoutError} role="alert">
+        <p
+          className="absolute top-[calc(100%+4px)] right-[max(16px,calc((100vw-1126px)/2+16px))] z-[1] m-0 box-border max-w-[calc(100vw-32px)] rounded bg-[#8b1e1e] px-3 py-2 text-left text-[0.8rem] text-white shadow-[var(--shadow)]"
+          role="alert"
+        >
           {logoutError}
         </p>
       )}

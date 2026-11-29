@@ -2,7 +2,6 @@ import { useState, type FormEvent } from 'react'
 import { Navigate, useNavigate } from 'react-router-dom'
 import { useAuth } from '../features/auth/useAuth'
 import { supabase } from '../lib/supabase'
-import styles from './style/Login.module.css'
 
 export const Login = () => {
   const { session, isLoading, error: sessionError } = useAuth()
@@ -14,7 +13,7 @@ export const Login = () => {
 
   if (isLoading) {
     return (
-      <main className={styles.page} aria-busy="true">
+      <main className="grid min-h-[100svh] flex-1 place-items-center box-border bg-[var(--bg)] p-6" aria-busy="true">
         <p role="status">ログイン状態を確認しています...</p>
       </main>
     )
@@ -92,28 +91,36 @@ export const Login = () => {
   }
 
   return (
-    <main className={styles.page}>
-      <section className={styles.card} aria-labelledby="login-title">
-        <h1 id="login-title" className={styles.title}>ログイン</h1>
-        <p className={styles.description}>
+    <main className="grid min-h-[100svh] flex-1 place-items-center box-border bg-[var(--bg)] p-6">
+      <section
+        className="box-border w-full max-w-[420px] rounded-xl border border-[var(--border)] bg-[var(--bg)] p-8 text-left shadow-[var(--shadow)] max-[480px]:p-6"
+        aria-labelledby="login-title"
+      >
+        <h1 id="login-title" className="m-0 text-center text-2xl tracking-normal">
+          ログイン
+        </h1>
+
+        <p className="mt-3 text-center text-[var(--text)]">
           メールアドレスまたはログインIDとパスワードでログインしてください。
         </p>
 
         {sessionError && (
-          <p className={styles.error} role="alert">
+          <p className="mt-4 text-[0.9rem] text-[#b42318]" role="alert">
             ログイン状態を確認できませんでした。ページを再読み込みしてください。
           </p>
         )}
+
         {loginError && (
-          <p className={styles.error} role="alert">
+          <p className="mt-4 text-[0.9rem] text-[#b42318]" role="alert">
             {loginError}
           </p>
         )}
 
-        <form className={styles.form} onSubmit={handleSubmit}>
-          <label className={styles.field}>
+        <form className="mt-7 grid gap-5" onSubmit={handleSubmit}>
+          <label className="grid gap-2 text-[0.9rem] font-semibold text-[var(--text-h)]">
             <span>メールアドレス / ログインID</span>
             <input
+              className="box-border w-full rounded-md border border-[var(--border)] bg-[var(--bg)] px-3 py-[11px] text-[var(--text-h)] [font:inherit] focus:outline-2 focus:outline-offset-1 focus:outline-[var(--accent-border)]"
               type="text"
               name="identifier"
               autoComplete="username"
@@ -124,9 +131,10 @@ export const Login = () => {
             />
           </label>
 
-          <label className={styles.field}>
+          <label className="grid gap-2 text-[0.9rem] font-semibold text-[var(--text-h)]">
             <span>パスワード</span>
             <input
+              className="box-border w-full rounded-md border border-[var(--border)] bg-[var(--bg)] px-3 py-[11px] text-[var(--text-h)] [font:inherit] focus:outline-2 focus:outline-offset-1 focus:outline-[var(--accent-border)]"
               type="password"
               name="password"
               autoComplete="current-password"
@@ -137,7 +145,11 @@ export const Login = () => {
             />
           </label>
 
-          <button className={styles.submitButton} type="submit" disabled={isSubmitting}>
+          <button
+            className="min-h-11 cursor-pointer rounded-md border-0 bg-[#df5656] text-[0.9rem] font-bold text-white hover:enabled:bg-[#c94747] disabled:cursor-wait disabled:opacity-70"
+            type="submit"
+            disabled={isSubmitting}
+          >
             {isSubmitting ? 'ログイン中...' : 'ログイン'}
           </button>
         </form>

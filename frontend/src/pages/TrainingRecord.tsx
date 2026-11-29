@@ -69,7 +69,9 @@ export const TrainingRecord = () => {
 
   return (
     <div className="training-record">
-      <h1>{selectedMenuName}</h1>
+      <h1 className="my-8 text-[56px] font-medium tracking-[-1.68px] text-[var(--text-h)] max-[1024px]:my-5 max-[1024px]:text-4xl">
+        {selectedMenuName}
+      </h1>
       {weightSets.map((value, index) => (
         <WeightSets
           key={index}

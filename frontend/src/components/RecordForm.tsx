@@ -12,7 +12,9 @@ import { getLocalDateString } from '../utils/date'
 import { WeightSets } from './WeightSets'
 import { PartRadioButton } from './PartRadioButton'
 
-import style from './style/RecordForm.module.css'
+import copyImg from '../assets/copy.png'
+import plusImg from '../assets/plus.png'
+import minusImg from '../assets/minus.png'
 
 type WeightSetValue = {
   weight: string
@@ -115,8 +117,8 @@ export const RecordForm = () => {
   }
 
   return (
-    <div className={style.recordForm}>
-      <div className={style.partContainer}>
+    <div className="m-2 border-[0.1rem] border-[rgba(0,0,0,0.2)] rounded-[2%] p-[10px]">
+      <div className="m-[5px] flex justify-center px-[5%]">
         {partDataList?.map((part) => (
           <PartRadioButton
             key={part.part_id}
@@ -131,12 +133,12 @@ export const RecordForm = () => {
         ))}
       </div>
 
-      <div className={style.menuContainer}>
+      <div className="m-[5px] inline-block">
         <select
-            className={style.menuSelect}
-            value={selectedMenuName}
-            onChange={(event) => setSelectedMenuName(event.target.value)}
-          >
+          className="h-[25px] w-auto text-center text-[1rem]"
+          value={selectedMenuName}
+          onChange={(event) => setSelectedMenuName(event.target.value)}
+        >
           <option disabled value="">
             選択してください
           </option>
@@ -155,22 +157,39 @@ export const RecordForm = () => {
           onChange={(next) => handleSetChange(index, next)}
         />
       ))}
-      <div className={style.buttonsContainer}>
-        <button onClick={handleRemoveSet} className={style.removeSetButton}></button>
-        <button onClick={handleCopy} className={style.copyButton} />
-        <button onClick={handleAddSet} className={style.addSetButton}></button>
+
+      <div className="mt-4 flex items-center justify-center gap-8">
+        <button
+          onClick={handleRemoveSet}
+          className="h-10 w-10 cursor-pointer border-0 bg-white bg-contain bg-center bg-no-repeat p-0"
+          style={{ backgroundImage: `url(${minusImg})` }}
+        />
+        <button
+          onClick={handleCopy}
+          className="h-10 w-10 cursor-pointer border-0 bg-white bg-contain bg-center bg-no-repeat p-0"
+          style={{ backgroundImage: `url(${copyImg})` }}
+        />
+        <button
+          onClick={handleAddSet}
+          className="h-10 w-10 cursor-pointer border-0 bg-white bg-contain bg-center bg-no-repeat p-0"
+          style={{ backgroundImage: `url(${plusImg})` }}
+        />
       </div>
 
-      <div className={style.noteContainer}>
+      <div className="mt-4">
         <textarea
-          className={style.noteTextarea}
+          className="text-[1rem]"
           value={note}
           onChange={(event) => setNote(event.target.value)}
         />
       </div>
 
       <div>
-        <button className={style.sendButton} onClick={handleSend} disabled={isPending}>
+        <button
+          className="m-[15px] inline-block w-1/4 cursor-pointer rounded-[2cm] border-2 border-[#007fff] bg-[#007fff] px-3 py-[6px] text-center text-[1rem] leading-[1em] text-white transition duration-300"
+          onClick={handleSend}
+          disabled={isPending}
+        >
           {isPending ? '送信中...' : '送信'}
         </button>
       </div>

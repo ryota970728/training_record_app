@@ -1,5 +1,4 @@
 import { useTraining } from '../features/hooks/useTraining'
-import styles from './style/TrainingReference.module.css'
 
 export const TrainingReference = () => {
   // トレーニング記録リスト
@@ -31,37 +30,47 @@ export const TrainingReference = () => {
     <div>
       {sortedGroupedRecordData.length > 0 ? (
         <>
-        {sortedGroupedRecordData.map((group) => (
-          <div key={group.create_date} className={styles.recordList}>
-            {/* 日付 */}
-            <div className={styles.createDate}>
-              {group.create_date} ({getDayOfWeek(group.create_date)})
-            </div>
-            {group.records.map((record) => (
-              <div key={record.record_id} className={styles.recordItem}>
-                {/* 部位 */}
-                <div className={styles.partName} style={{ backgroundColor: record.part_master.part_color, color: '#FFFFFF' }}>
-                  {record.part_master.part_name}
-                </div>
-                <div className={styles.menuName}>
-                  {record.menu_master.menu_name}
-                </div>
-                {/* セット */}
-                <div className={styles.setDetail}>
-                  {record.set_detail.map((set) => (
-                    <div key={set.current_set}>
-                      {set.weight}kg x {set.reps}回
-                    </div>
-                  ))}
-                </div>
-                {/* 備考 */}
-                <div className={styles.note}>
-                  {record.note}
-                </div>
+          {sortedGroupedRecordData.map((group) => (
+            <div key={group.create_date} className="p-2 text-[14px]">
+              {/* 日付 */}
+              <div className="text-left">
+                {group.create_date} ({getDayOfWeek(group.create_date)})
               </div>
-            ))}
-          </div>
-        ))}
+
+              {group.records.map((record) => (
+                <div
+                  key={record.record_id}
+                  className="grid grid-cols-[1fr_7fr_auto] items-center border-b border-black p-[1%]"
+                >
+                  {/* 部位 */}
+                  <div
+                    className="col-[1/2]"
+                    style={{ backgroundColor: record.part_master.part_color, color: '#FFFFFF' }}
+                  >
+                    {record.part_master.part_name}
+                  </div>
+
+                  <div className="col-[2/3] px-2 text-center">
+                    {record.menu_master.menu_name}
+                  </div>
+
+                  {/* セット */}
+                  <div className="col-[3/4] text-right">
+                    {record.set_detail.map((set) => (
+                      <div key={set.current_set}>
+                        {set.weight}kg x {set.reps}回
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* 備考 */}
+                  <div className="col-[2/3] text-[10px]">
+                    {record.note}
+                  </div>
+                </div>
+              ))}
+            </div>
+          ))}
         </>
       ) : (
         <p>登録されたトレーニングはありません。</p>

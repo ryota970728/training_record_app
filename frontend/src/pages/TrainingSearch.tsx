@@ -1,5 +1,4 @@
 import { useTraining } from '../features/hooks/useTraining'
-import styles from './style/TrainingSearch.module.css'
 import { useAtom } from 'jotai'
 import {
   searchSelectedPartIdAtom,
@@ -43,9 +42,9 @@ export const TrainingSearch = () => {
   }
 
   return (
-    <div className={styles.trainingSearch}>
-      <div className={styles.searchAreaWrapper}>
-        <div className={styles.partContainer}>
+    <div>
+      <div className="m-2 rounded-[2%] border-[0.1rem] border-[rgba(0,0,0,0.2)] p-[10px]">
+        <div className="m-[5px] flex justify-center px-[5%]">
           {partDataList.map((part) => (
             <PartRadioButton
               key={part.part_id}
@@ -62,9 +61,9 @@ export const TrainingSearch = () => {
             />
           ))}
         </div>
-        <div className={styles.menuContainer}>
+        <div className="m-[5px] inline-block">
           <select
-            className={styles.menuSelect}
+            className="h-[25px] w-auto text-center text-[1rem]"
             value={searchSelectedMenuName}
             onChange={(e) => setSearchSelectedMenuName(e.target.value)}
           >
@@ -80,25 +79,39 @@ export const TrainingSearch = () => {
         </div>
 
         <div>
-          <button className={styles.searchButton} onClick={handleSearch}>
+          <button
+            className="m-[15px] inline-block w-1/4 cursor-pointer border-2 border-[#007fff] bg-[#007fff] px-3 py-[6px] text-center text-[1rem] leading-[1em] text-white transition duration-300"
+            onClick={handleSearch}
+          >
             検索
           </button>
         </div>
       </div>
 
-      <div className={styles.searchResultWrapper}>
-        <div className={styles.searchResultTitle} style={{ backgroundColor: partDataList.find((p) => p.part_id === searchSelectedPartId)?.part_color || '#ccc', color: '#FFFFFF' }}>
+      <div className="p-[5%]">
+        <div
+          className="font-bold"
+          style={{
+            backgroundColor: partDataList.find((p) => p.part_id === searchSelectedPartId)?.part_color || '#ccc',
+            color: '#FFFFFF',
+          }}
+        >
           {searchPartName} {searchNumberStr}
         </div>
 
         {searchFilterRecordList.length > 0 ? (
           searchFilterRecordList.map((record) => (
-            <div key={record.record_id} className={styles.searchResultContainer}>
-              <div className={styles.createDate}>
+            <div
+              key={record.record_id}
+              className="grid grid-cols-[2fr_1fr] items-center border-b border-black px-4 py-2"
+            >
+              <div className="col-[1/2] row-[1/2] text-left">
                 {record.create_date} ({getDayOfWeek(record.create_date)})
               </div>
-              <div className={styles.note}>{record.note}</div>
-              <div className={styles.setDetail}>
+              <div className="col-[1/2] row-[2/3] text-left text-[0.8rem]">
+                {record.note}
+              </div>
+              <div className="col-[2/3] row-[1/3] text-right">
                 {record.set_detail.map((sets) => (
                   <div key={sets.current_set}>
                     {sets.weight}kg x {sets.reps}回

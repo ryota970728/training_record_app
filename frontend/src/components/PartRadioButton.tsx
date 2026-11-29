@@ -1,5 +1,4 @@
 import type { PartItem } from '../types/types'
-import styles from './style/PartRadioButton.module.css'
 
 type Props = {
   name: string
@@ -13,7 +12,9 @@ export const PartRadioButton = ({ name, part, selectedPartId, onChange }: Props)
 
   return (
     <label
-      className={styles.partRadio}
+      className={`flex min-w-[3rem] cursor-pointer select-none items-center justify-center border p-1 mb-[5px] text-center text-[1.3rem] transition-all duration-200 ${
+        isSelected ? 'font-bold text-white' : ''
+      }`}
       style={
         isSelected
           ? {
@@ -29,8 +30,11 @@ export const PartRadioButton = ({ name, part, selectedPartId, onChange }: Props)
         value={part.part_id}
         checked={isSelected}
         onChange={() => onChange(part.part_id)}
+        className="hidden"
       />
       {part.part_name}
     </label>
   )
 }
+
+export default PartRadioButton
