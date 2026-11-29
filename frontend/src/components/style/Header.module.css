@@ -1,9 +1,74 @@
 .headerContainer {
+  position: relative;
   display: flex;
+  flex-direction: column;
   justify-content: center;
-  align-items: center;
-  height: 5vh; /* ヘッダー部分の高さを5vhに設定 */
+  min-height: 5vh;
 }
+
+.headerContent {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: min(100%, 1126px);
+  min-height: 5vh;
+  box-sizing: border-box;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
 .headerTitle {
+  min-width: 0;
   font-weight: bold;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.logoutButton {
+  flex: 0 0 auto;
+  padding: 6px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.logoutButton:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.logoutButton:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.logoutError {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: max(16px, calc((100vw - 1126px) / 2 + 16px));
+  z-index: 1;
+  box-sizing: border-box;
+  max-width: calc(100vw - 32px);
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 4px;
+  background: #8b1e1e;
+  box-shadow: var(--shadow);
+  color: #fff;
+  font-size: 0.8rem;
+  text-align: left;
+}
+
+@media (max-width: 360px) {
+  .headerContent {
+    padding: 0 10px;
+  }
+
+  .logoutButton {
+    padding: 6px 8px;
+  }
 }

@@ -1,5 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { API_ENDPOINTS } from '../../constants/apiEndpoints'
+import { authenticatedFetch } from '../../lib/apiFetch'
 import type {
   PartItem,
   MenuItem,
@@ -12,10 +13,9 @@ import type {
 // ==========================================
 
 const fetchPartData = async (): Promise<PartItem[]> => {
-  const res = await fetch(API_ENDPOINTS.PARTS.FETCH, {
+  const res = await authenticatedFetch(API_ENDPOINTS.PARTS.FETCH, {
     method: 'GET',
     headers: {
-      'Authorization': API_ENDPOINTS.AUTHORIZATION,
       'Content-Type': 'application/json',
     },
   });
@@ -26,10 +26,9 @@ const fetchPartData = async (): Promise<PartItem[]> => {
 }
 
 const fetchMenuData = async (): Promise<MenuItem[]> => {
-  const res = await fetch(API_ENDPOINTS.MENUS.FETCH, {
+  const res = await authenticatedFetch(API_ENDPOINTS.MENUS.FETCH, {
     method: 'GET',
     headers: {
-      'Authorization': API_ENDPOINTS.AUTHORIZATION,
       'Content-Type': 'application/json',
     },
   });
@@ -40,10 +39,9 @@ const fetchMenuData = async (): Promise<MenuItem[]> => {
 }
 
 const fetchRecordData = async (): Promise<RecordData[]> => {
-  const res = await fetch(API_ENDPOINTS.RECORDS.FETCH, {
+  const res = await authenticatedFetch(API_ENDPOINTS.RECORDS.FETCH, {
     method: 'GET',
     headers: {
-      'Authorization': API_ENDPOINTS.AUTHORIZATION,
       'Content-Type': 'application/json',
     },
   })
@@ -54,10 +52,9 @@ const fetchRecordData = async (): Promise<RecordData[]> => {
 }
 
 const postRecordData = async (payload: CurrentRecordData) => {
-  const res = await fetch(API_ENDPOINTS.RECORDS.INSERT, {
+  const res = await authenticatedFetch(API_ENDPOINTS.RECORDS.INSERT, {
     method: 'POST',
     headers: {
-      'Authorization': API_ENDPOINTS.AUTHORIZATION,
       'Content-Type': 'application/json',
     },
     body: JSON.stringify({ record: payload }),

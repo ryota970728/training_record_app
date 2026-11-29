@@ -1,4 +1,5 @@
 // import { useState } from 'react'
+import { Fragment } from 'react'
 import { useTraining } from '../features/hooks/useTraining'
 import { RecordForm } from '../components/RecordForm'
 import { ProgressCircular } from '../components/ProgressCircular'
@@ -44,7 +45,7 @@ export const TrainingHome = () => {
       {todayRecordList.length > 0 && (
         <div className={styles.section}>
           {todayRecordList.map(record => (
-            <>
+            <Fragment key={record.record_id}>
             <div className={styles.partName} style={{ backgroundColor: record.part_master.part_color }}>
               {record.menu_master.menu_name}
             </div>
@@ -56,7 +57,7 @@ export const TrainingHome = () => {
                 </div>
               ))}
             </div>
-            </>
+            </Fragment>
           ))}
         </div>
       )}

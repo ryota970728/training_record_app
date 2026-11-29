@@ -10,15 +10,61 @@ import * as service from "./services.ts"
 
 // supabase接続
 const supabaseUrl = Deno.env.get("SUPABASE_URL")
-const supabaseKey = Deno.env.get("SUPABASE_ANON_KEY")
-const supabase = createClient(supabaseUrl, supabaseKey)
+const supabaseAnonKey = Deno.env.get("SUPABASE_ANON_KEY")
+
+const unauthorizedResponse = () =>
+  buildResponse({ error: "Unauthorized" }, 401)
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") {
     return new Response("ok", { headers: corsHeaders });
   }
 
+  const authorization = req.headers.get("Authorization")
+  const token = authorization?.match(/^Bearer\s+(\S+)$/i)?.[1]
+  if (!authorization || !token) {
+    return unauthorizedResponse()
+  }
+
+  if (!supabaseUrl || !supabaseAnonKey) {
+    console.error("Supabase URL or anon key is not configured.")
+    return buildResponse({ error: "Internal Server Error" }, 500)
+  }
+
   try {
+    const supabase = createClient(supabaseUrl, supabaseAnonKey, {
+      global: {
+        headers: { Authorization: authorization },
+      },
+      auth: {
+        autoRefreshToken: false,
+        persistSession: false,
+        detectSessionInUrl: false,
+      },
+    })
+
+    let authResult: Awaited<ReturnType<typeof supabase.auth.getUser>>
+    try {
+      authResult = await supabase.auth.getUser(token)
+    } catch {
+      console.error("Supabase Auth could not be reached to validate the request.")
+      return buildResponse({ error: "Authentication service unavailable" }, 503)
+    }
+
+    if (authResult.error) {
+      const status = authResult.error.status
+      if (status === 400 || status === 401 || status === 403) {
+        return unauthorizedResponse()
+      }
+
+      console.error("Supabase Auth returned an error while validating the request.", status)
+      return buildResponse({ error: "Authentication service unavailable" }, 503)
+    }
+
+    if (!authResult.data.user) {
+      return unauthorizedResponse()
+    }
+
     const url = new URL(req.url)
     const path = url.pathname.split("/").pop()
 

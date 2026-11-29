@@ -13,9 +13,16 @@ npm-debug.log*
 supabase/.temp/
 supabase/.branches/
 
+# Supabase SQL Editor snippets
+supabase/snippets/
+
 # OS generated files
 .DS_Store
 Thumbs.db
 
 # Editor
 .vscode/
+
+# Database backups
+backups/
+*.dump

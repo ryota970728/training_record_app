@@ -1,14 +1,8 @@
-// 環境変数からAPI接続先と認証情報を取得
+// 環境変数からAPI接続先を取得
 const BASE_URL = import.meta.env.VITE_API_BASE_URL;
-const AUTHORIZATION = import.meta.env.VITE_API_AUTHORIZATION;
 
-// 環境変数の設定漏れをチェック
 if (!BASE_URL) {
   throw new Error('VITE_API_BASE_URL is not defined');
-}
-
-if (!AUTHORIZATION) {
-  throw new Error('VITE_API_AUTHORIZATION is not defined');
 }
 
 // エンドポイントの定義
@@ -28,6 +22,4 @@ export const API_ENDPOINTS = {
     INSERT: `${BASE_URL}/insertRecord`,
     DELETE: `${BASE_URL}/deleteRecord`,
   },
-  // 認証用トークン
-  AUTHORIZATION,
 } as const; // as const をつけることで、TypeScriptで読み取り専用の厳格な型になります
