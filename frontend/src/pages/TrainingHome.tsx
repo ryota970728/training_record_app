@@ -3,6 +3,7 @@ import { Fragment } from 'react'
 import { useTraining } from '../features/hooks/useTraining'
 import { RecordForm } from '../components/RecordForm'
 import { ProgressCircular } from '../components/ProgressCircular'
+import { TrainingCalendar } from '../components/TrainingCalendar'
 import { getLocalDateString } from '../utils/date'
 
 export const TrainingHome = () => {
@@ -13,6 +14,10 @@ export const TrainingHome = () => {
 
   return (
     <div className="training-home">
+      <div className="mt-5">
+        <TrainingCalendar recordDataList={recordDataList} />
+      </div>
+
       {partDataList.length === 0 || menuDataList.length === 0 ? (
         <ProgressCircular />
       ) : (
