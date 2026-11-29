@@ -3,6 +3,17 @@ import { Navigate, useNavigate } from 'react-router-dom'
 import { useAuth } from '../features/auth/useAuth'
 import { supabase } from '../lib/supabase'
 
+const resetViewportScale = () => {
+  const viewport = document.querySelector<HTMLMetaElement>('meta[name="viewport"]')
+  if (!viewport) return
+
+  const originalContent = viewport.content
+  viewport.content = 'width=device-width, initial-scale=1.0, maximum-scale=1.0'
+  window.setTimeout(() => {
+    viewport.content = originalContent
+  }, 300)
+}
+
 export const Login = () => {
   const { session, isLoading, error: sessionError } = useAuth()
   const navigate = useNavigate()
@@ -81,11 +92,10 @@ export const Login = () => {
         }
       }
 
-      const viewport = document.querySelector<HTMLMetaElement>('meta[name="viewport"]')
-      if (viewport) {
-        viewport.content = 'width=device-width, initial-scale=1.0'
+      if (document.activeElement instanceof HTMLElement) {
+        document.activeElement.blur()
       }
-
+      resetViewportScale()
       navigate('/training-home', { replace: true })
     } catch {
       console.error('Login request failed.')
@@ -125,7 +135,7 @@ export const Login = () => {
           <label className="grid gap-2 text-[0.9rem] font-semibold text-[var(--text-h)]">
             <span>メールアドレス / ログインID</span>
             <input
-              className="box-border w-full rounded-md border border-[var(--border)] bg-[var(--bg)] px-3 py-[11px] text-[var(--text-h)] [font:inherit] focus:outline-2 focus:outline-offset-1 focus:outline-[var(--accent-border)]"
+              className="box-border w-full rounded-md border border-[var(--border)] bg-[var(--bg)] px-3 py-[11px] text-[var(--text-h)] [font-family:inherit] [font-size:16px] focus:outline-2 focus:outline-offset-1 focus:outline-[var(--accent-border)]"
               type="text"
               name="identifier"
               autoComplete="username"
@@ -139,7 +149,7 @@ export const Login = () => {
           <label className="grid gap-2 text-[0.9rem] font-semibold text-[var(--text-h)]">
             <span>パスワード</span>
             <input
-              className="box-border w-full rounded-md border border-[var(--border)] bg-[var(--bg)] px-3 py-[11px] text-[var(--text-h)] [font:inherit] focus:outline-2 focus:outline-offset-1 focus:outline-[var(--accent-border)]"
+              className="box-border w-full rounded-md border border-[var(--border)] bg-[var(--bg)] px-3 py-[11px] text-[var(--text-h)] [font-family:inherit] [font-size:16px] focus:outline-2 focus:outline-offset-1 focus:outline-[var(--accent-border)]"
               type="password"
               name="password"
               autoComplete="current-password"
