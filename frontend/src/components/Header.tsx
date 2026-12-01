@@ -1,9 +1,17 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../features/auth/useAuth'
+
+const pageTitles: Record<string, string> = {
+  '/training-home': 'ホーム',
+  '/training-reference': '記録一覧',
+  '/training-record': 'トレーニング記録',
+  '/training-search': '検索',
+}
 
 export const Header = () => {
   const { signOut } = useAuth()
+  const { pathname } = useLocation()
   const navigate = useNavigate()
   const [isSigningOut, setIsSigningOut] = useState(false)
   const [logoutError, setLogoutError] = useState<string | null>(null)
@@ -12,7 +20,7 @@ export const Header = () => {
     <header className="relative flex min-h-[5vh] flex-col justify-center">
       <div className="mx-auto flex min-h-[5vh] w-full max-w-[1126px] items-center justify-between gap-3 box-border px-4 max-[360px]:px-[10px]">
         <div className="min-w-0 text-left font-bold [overflow-wrap:anywhere]">
-          トレーニング記録
+          {pageTitles[pathname] ?? 'トレーニング記録'}
         </div>
 
         <button

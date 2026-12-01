@@ -1,16 +1,13 @@
 
-import { Fragment } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { useTraining } from '../features/hooks/useTraining'
-import { RecordForm } from '../components/RecordForm'
 import { ProgressCircular } from '../components/ProgressCircular'
 import { TrainingCalendar } from '../components/TrainingCalendar'
-import { getLocalDateString } from '../utils/date'
 
 export const TrainingHome = () => {
   // 部位リスト、メニューリスト
   const { partDataList, menuDataList, recordDataList } = useTraining()
-
-  const todayRecordList = recordDataList.filter(record => record.create_date === getLocalDateString())
+  const navigate = useNavigate()
 
   return (
     <div className="training-home">
@@ -21,35 +18,16 @@ export const TrainingHome = () => {
       {partDataList.length === 0 || menuDataList.length === 0 ? (
         <ProgressCircular />
       ) : (
-        <>
-          <RecordForm />
-        </>
+        <div className="mx-[10px] mt-6">
+          <button
+            type="button"
+            className="w-full rounded-full border border-white/25 bg-[#df5656] px-8 py-3 font-semibold text-white shadow-[0_2px_8px_rgba(139,30,30,0.15)] transition hover:border-white/35 hover:bg-[#c94848] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#df5656]"
+            onClick={() => navigate('/training-record')}
+          >
+            トレーニングを記録する
+          </button>
+        </div>
       )}
-
-      <div className="mt-5 mb-5">
-        {todayRecordList.length > 0 && (
-          <div className="mx-[10px] rounded-b-lg border border-[#ccc]">
-            {todayRecordList.map(record => (
-              <Fragment key={record.record_id}>
-                <div
-                  className="font-bold text-white"
-                  style={{ backgroundColor: record.part_master.part_color }}
-                >
-                  {record.menu_master.menu_name}
-                </div>
-                <div className="flex flex-col items-center gap-[5px] p-[5px]">
-                  {record.set_detail.map(set => (
-                    <div key={set.current_set} className="flex items-center gap-[50px]">
-                      <div>{set.current_set}セット</div>
-                      <div>{set.weight}kg x {set.reps}回</div>
-                    </div>
-                  ))}
-                </div>
-              </Fragment>
-            ))}
-          </div>
-        )}
-      </div>
     </div>
   )
 }

@@ -160,19 +160,25 @@ export const RecordForm = () => {
 
       <div className="mt-4 flex items-center justify-center gap-8">
         <button
+          type="button"
           onClick={handleRemoveSet}
           className="h-10 w-10 cursor-pointer border-0 bg-white bg-contain bg-center bg-no-repeat p-0"
           style={{ backgroundImage: `url(${minusImg})` }}
+          aria-label="セットを減らす"
         />
         <button
+          type="button"
           onClick={handleCopy}
           className="h-10 w-10 cursor-pointer border-0 bg-white bg-contain bg-center bg-no-repeat p-0"
           style={{ backgroundImage: `url(${copyImg})` }}
+          aria-label="前のセットをコピー"
         />
         <button
+          type="button"
           onClick={handleAddSet}
           className="h-10 w-10 cursor-pointer border-0 bg-white bg-contain bg-center bg-no-repeat p-0"
           style={{ backgroundImage: `url(${plusImg})` }}
+          aria-label="セットを増やす"
         />
       </div>
 
@@ -186,6 +192,7 @@ export const RecordForm = () => {
 
       <div>
         <button
+          type="button"
           className="m-[15px] inline-block w-1/4 cursor-pointer rounded-[2cm] border-2 border-[#007fff] bg-[#007fff] px-3 py-[6px] text-center text-[1rem] leading-[1em] text-white transition duration-300"
           onClick={handleSend}
           disabled={isPending}
