@@ -1,4 +1,5 @@
 import { useNavigate } from "react-router-dom"
+import homeImg from "../assets/home.png"
 import recordImg from "../assets/record.png"
 import referenceImg from "../assets/reference.png"
 import searchImg from "../assets/search.png"
@@ -13,14 +14,24 @@ export const Footer = () => {
         className="flex cursor-pointer flex-col items-center border-0 bg-transparent p-0 font-[inherit] text-inherit outline-none appearance-none"
       >
         <img
-          src={recordImg}
+          src={homeImg}
           alt=""
           className="m-auto h-[30px] w-[30px] border-0 object-contain"
         />
         <span className="text-[10px] text-white">ホーム</span>
       </button>
 
-      {/* <button onClick={() => navigate('/training-record')}>トレーニング記録</button> */}
+      <button
+        onClick={() => navigate('/training-record')}
+        className="flex cursor-pointer flex-col items-center border-0 bg-transparent p-0 font-[inherit] text-inherit outline-none appearance-none"
+      >
+        <img
+          src={recordImg}
+          alt=""
+          className="m-auto h-[30px] w-[30px] border-0 object-contain"
+        />
+        <span className="text-[10px] text-white">記録</span>
+      </button>
 
       <button
         onClick={() => navigate('/training-reference')}
