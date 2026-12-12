@@ -18,7 +18,7 @@ export const PartMenuSelector = ({
   return (
     <div className="mt-5 inline-block">
       <select
-        className="px-3 h-6 w-auto text-center text-sm rounded-2xl"
+        className="px-3 h-6 w-auto text-center text-base rounded-2xl"
         value={selectedMenuName}
         onChange={(event) => onMenuChange(event.target.value)}
       >

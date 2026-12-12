@@ -183,7 +183,7 @@ export const RecordForm = () => {
       <div>
         <button
           type="button"
-          className="m-5 inline-block w-1/3 cursor-pointer rounded-[2cm] border-2 border-[#007fff] bg-[#007fff] px-4 py-2 text-center text-sm leading-[1em] text-white transition duration-300"
+          className="m-5 inline-block w-1/3 cursor-pointer rounded-[2cm] border-2 border-[#007fff] bg-[#007fff] px-4 py-2 text-center text-sm text-white transition duration-300"
           onClick={handleSend}
           disabled={isPending}
         >

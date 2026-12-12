@@ -25,23 +25,25 @@ export const Footer = () => {
             <button
               onClick={() => navigate(item.path)}
               aria-current={isActive ? 'page' : undefined}
-              className={`flex h-13 w-18 cursor-pointer flex-col items-center justify-center rounded-[26px] border-0 px-2 font-[inherit] text-inherit outline-none transition-colors appearance-none ${
-                isActive ? 'bg-[#e5e5e5]' : 'bg-transparent'
-              }`}
+              className="flex h-13 w-18 cursor-pointer items-center justify-center border-0 bg-transparent p-0 font-[inherit] text-inherit outline-none appearance-none"
             >
-              <img
-                src={item.image}
-                alt=""
-                aria-hidden="true"
-                className="h-7.5 w-7.5 object-contain"
-                style={{
-                  filter: isActive
-                    ? 'brightness(0) saturate(100%) invert(41%) sepia(34%) saturate(1684%) hue-rotate(318deg) brightness(96%) contrast(89%)'
-                    : undefined,
-                }}
-              />
-              <span className={`text-[10px] font-bold ${isActive ? 'text-[#df5656]' : 'text-black'}`}>
-                {item.label}
+              <span className={`flex h-12 w-17 flex-col items-center justify-center rounded-[26px] transition-colors ${
+                isActive ? 'bg-[#e5e5e5]' : 'bg-transparent'
+              }`}>
+                <img
+                  src={item.image}
+                  alt=""
+                  aria-hidden="true"
+                  className="h-7 w-7 object-contain"
+                  style={{
+                    filter: isActive
+                      ? 'brightness(0) saturate(100%) invert(41%) sepia(34%) saturate(1684%) hue-rotate(318deg) brightness(96%) contrast(89%)'
+                      : undefined,
+                  }}
+                />
+                <span className={`text-[10px] font-bold ${isActive ? 'text-[#df5656]' : 'text-black'}`}>
+                  {item.label}
+                </span>
               </span>
             </button>
           </div>
