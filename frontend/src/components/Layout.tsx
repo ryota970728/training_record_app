@@ -5,7 +5,7 @@ import Footer from './Footer'
 export const Layout = () => {
   return (
     <div className="min-h-screen flex flex-col text-center text-[#2c3e50] antialiased">
-      <div className="fixed top-0 z-10 w-full bg-[#df5656] text-white">
+      <div className="fixed top-0 z-20 w-full bg-[#df5656] text-white">
         <Header />
       </div>
 
