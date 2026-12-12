@@ -44,7 +44,7 @@ export const TrainingCalendar = ({ recordDataList }: TrainingCalendarProps) => {
 
   return (
     <section
-      className="mx-[10px] rounded-2xl border border-gray-200 bg-white p-3 text-gray-800"
+      className="rounded-2xl border border-gray-200 bg-white p-3 text-gray-800"
       aria-label="月間トレーニングカレンダー"
     >
       {/* 月切り替え */}

@@ -1,61 +1,52 @@
-import { useNavigate } from "react-router-dom"
-import homeImg from "../assets/home.png"
-import recordImg from "../assets/record.png"
-import referenceImg from "../assets/reference.png"
-import searchImg from "../assets/search.png"
+import { useLocation, useNavigate } from "react-router-dom"
+import homeImg from "../assets/home.svg"
+import recordImg from "../assets/record.svg"
+import referenceImg from "../assets/reference.svg"
+import searchImg from "../assets/search.svg"
 
 export const Footer = () => {
   const navigate = useNavigate()
+  const { pathname } = useLocation()
+
+  const items = [
+    { path: '/training-home', label: 'ホーム', image: homeImg },
+    { path: '/training-record', label: '記録', image: recordImg },
+    { path: '/training-reference', label: '記録一覧', image: referenceImg },
+    { path: '/training-search', label: '検索', image: searchImg },
+  ]
 
   return (
-    <footer className="flex justify-around border-t border-black/20 bg-[#df5656] pt-[2px]">
-      <button
-        onClick={() => navigate('/training-home')}
-        className="flex cursor-pointer flex-col items-center border-0 bg-transparent p-0 font-[inherit] text-inherit outline-none appearance-none"
-      >
-        <img
-          src={homeImg}
-          alt=""
-          className="m-auto h-[30px] w-[30px] border-0 object-contain"
-        />
-        <span className="text-[10px] text-white">ホーム</span>
-      </button>
+    <footer className="flex h-full justify-around rounded-3xl border border-black/20 bg-white/70">
+      {items.map((item) => {
+        const isActive = pathname === item.path
 
-      <button
-        onClick={() => navigate('/training-record')}
-        className="flex cursor-pointer flex-col items-center border-0 bg-transparent p-0 font-[inherit] text-inherit outline-none appearance-none"
-      >
-        <img
-          src={recordImg}
-          alt=""
-          className="m-auto h-[30px] w-[30px] border-0 object-contain"
-        />
-        <span className="text-[10px] text-white">記録</span>
-      </button>
-
-      <button
-        onClick={() => navigate('/training-reference')}
-        className="flex cursor-pointer flex-col items-center border-0 bg-transparent p-0 font-[inherit] text-inherit outline-none appearance-none"
-      >
-        <img
-          src={referenceImg}
-          alt=""
-          className="m-auto h-[30px] w-[30px] border-0 object-contain"
-        />
-        <span className="text-[10px] text-white">記録一覧</span>
-      </button>
-
-      <button
-        onClick={() => navigate('/training-search')}
-        className="flex cursor-pointer flex-col items-center border-0 bg-transparent p-0 font-[inherit] text-inherit outline-none appearance-none"
-      >
-        <img
-          src={searchImg}
-          alt=""
-          className="m-auto h-[30px] w-[30px] border-0 object-contain"
-        />
-        <span className="text-[10px] text-white">検索</span>
-      </button>
+        return (
+          <div className="my-auto" key={item.path}>
+            <button
+              onClick={() => navigate(item.path)}
+              aria-current={isActive ? 'page' : undefined}
+              className={`flex h-13 w-18 cursor-pointer flex-col items-center justify-center rounded-[26px] border-0 px-2 font-[inherit] text-inherit outline-none transition-colors appearance-none ${
+                isActive ? 'bg-[#e5e5e5]' : 'bg-transparent'
+              }`}
+            >
+              <img
+                src={item.image}
+                alt=""
+                aria-hidden="true"
+                className="h-7.5 w-7.5 object-contain"
+                style={{
+                  filter: isActive
+                    ? 'brightness(0) saturate(100%) invert(41%) sepia(34%) saturate(1684%) hue-rotate(318deg) brightness(96%) contrast(89%)'
+                    : undefined,
+                }}
+              />
+              <span className={`text-[10px] font-bold ${isActive ? 'text-[#df5656]' : 'text-black'}`}>
+                {item.label}
+              </span>
+            </button>
+          </div>
+        )
+      })}
     </footer>
   )
 }

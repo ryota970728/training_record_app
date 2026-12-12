@@ -9,17 +9,13 @@ import {
   resetRecordFormAtom,
 } from '../features/atoms/trainingAtom'
 import { getLocalDateString } from '../utils/date'
-import { WeightSets } from './WeightSets'
+import { WeightSets, type WeightSetValue } from './WeightSets'
+import { PartMenuSelector } from './PartMenuSelector'
 import { PartRadioButton } from './PartRadioButton'
 
 import copyImg from '../assets/copy.png'
-import plusImg from '../assets/plus.png'
-import minusImg from '../assets/minus.png'
-
-type WeightSetValue = {
-  weight: string
-  reps: string
-}
+import plusImg from '../assets/plus.svg'
+import minusImg from '../assets/minus.svg'
 
 export const RecordForm = () => {
   // 部位リスト、メニューリスト
@@ -28,9 +24,6 @@ export const RecordForm = () => {
   const [selectedPartId, setSelectedPartId] = useAtom(selectedPartIdAtom)
   // 選択中のメニュー名を管理
   const [selectedMenuName, setSelectedMenuName] = useAtom(selectedMenuNameAtom)
-  // 選択された部位に基づいてメニューリストをフィルタリング
-  const filteredMenuList = menuDataList?.filter((menu) => menu.part_id === selectedPartId) ?? []
-
   // セット数を管理
   const [setCount, setSetCount] = useAtom(recordFormSetCountAtom)
   // 重量とレップ数の詳細を管理
@@ -117,55 +110,43 @@ export const RecordForm = () => {
   }
 
   return (
-    <div className="m-2 p-[10px]">
-      <div className="m-[5px] flex justify-center px-[5%]">
-        {partDataList?.map((part) => (
-          <PartRadioButton
-            key={part.part_id}
-            name="record-part"
-            part={part}
-            selectedPartId={selectedPartId}
-            onChange={(partId) => {
-              setSelectedPartId(partId)
-              setSelectedMenuName('')
-            }}
-          />
-        ))}
-      </div>
+    <div className="mt-5">
+      <PartRadioButton
+        name="record-part"
+        partDataList={partDataList}
+        selectedPartId={selectedPartId}
+        onChange={(partId) => {
+          setSelectedPartId(partId)
+          setSelectedMenuName('')
+        }}
+      />
 
-      <div className="m-[5px] inline-block">
-        <select
-          className="h-[25px] w-auto text-center text-[1rem]"
-          value={selectedMenuName}
-          onChange={(event) => setSelectedMenuName(event.target.value)}
-        >
-          <option disabled value="">
-            選択してください
-          </option>
-          {filteredMenuList.map((menu) => (
-            <option key={menu.menu_id} value={menu.menu_name}>
-              {menu.menu_name}
-            </option>
-          ))}
-        </select>
-      </div>
+      <PartMenuSelector
+        menuDataList={menuDataList}
+        selectedPartId={selectedPartId}
+        selectedMenuName={selectedMenuName}
+        onMenuChange={setSelectedMenuName}
+      />
 
-      {weightSets.map((value, index) => (
-        <WeightSets
-          key={index}
-          value={value}
-          onChange={(next) => handleSetChange(index, next)}
-        />
-      ))}
+      <WeightSets weightSets={weightSets} onChange={handleSetChange} />
 
-      <div className="mt-4 flex items-center justify-center gap-8">
+      <div className="mt-5 flex items-center justify-center gap-8">
         <button
           type="button"
           onClick={handleRemoveSet}
-          className="h-10 w-10 cursor-pointer border-0 bg-white bg-contain bg-center bg-no-repeat p-0"
-          style={{ backgroundImage: `url(${minusImg})` }}
+          className="flex h-10 w-10 cursor-pointer items-center justify-center border-0 bg-white p-0"
           aria-label="セットを減らす"
-        />
+        >
+          <img
+            src={minusImg}
+            alt=""
+            aria-hidden="true"
+            className="h-10 w-10 object-contain"
+            style={{
+              filter: 'brightness(0) saturate(100%) invert(24%) sepia(88%) saturate(2637%) hue-rotate(342deg) brightness(97%) contrast(95%)',
+            }}
+          />
+        </button>
         <button
           type="button"
           onClick={handleCopy}
@@ -176,13 +157,22 @@ export const RecordForm = () => {
         <button
           type="button"
           onClick={handleAddSet}
-          className="h-10 w-10 cursor-pointer border-0 bg-white bg-contain bg-center bg-no-repeat p-0"
-          style={{ backgroundImage: `url(${plusImg})` }}
+          className="flex h-10 w-10 cursor-pointer items-center justify-center border-0 bg-white p-0"
           aria-label="セットを増やす"
-        />
+        >
+          <img
+            src={plusImg}
+            alt=""
+            aria-hidden="true"
+            className="h-10 w-10 object-contain"
+            style={{
+              filter: 'brightness(0) saturate(100%) invert(61%) sepia(13%) saturate(1830%) hue-rotate(71deg) brightness(95%) contrast(88%)',
+            }}
+          />
+        </button>
       </div>
 
-      <div className="mt-4">
+      <div className="mt-5">
         <textarea
           className="text-[1rem]"
           value={note}
@@ -193,7 +183,7 @@ export const RecordForm = () => {
       <div>
         <button
           type="button"
-          className="m-[15px] inline-block w-1/4 cursor-pointer rounded-[2cm] border-2 border-[#007fff] bg-[#007fff] px-3 py-[6px] text-center text-[1rem] leading-[1em] text-white transition duration-300"
+          className="m-5 inline-block w-1/3 cursor-pointer rounded-[2cm] border-2 border-[#007fff] bg-[#007fff] px-4 py-2 text-center text-sm leading-[1em] text-white transition duration-300"
           onClick={handleSend}
           disabled={isPending}
         >

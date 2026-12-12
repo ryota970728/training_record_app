@@ -1,8 +1,8 @@
 export const ProgressCircular = () => {
   return (
-    <div className="fixed inset-0 z-[2] flex items-center justify-center bg-black/30">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/30">
       <div
-        className="h-[30px] w-[30px] animate-spin rounded-full border-4 border-[#1867c0] border-t-[3px] border-t-transparent"
+        className="h-7.5 w-7.5 animate-spin rounded-full border-4 border-[#1867c0] border-t-[3px] border-t-transparent"
         role="status"
         aria-label="読み込み中"
       />

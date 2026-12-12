@@ -7,6 +7,7 @@ import {
   searchFilterRecordListAtom,
   searchNumberStrAtom,
 } from '../features/atoms/trainingAtom'
+import { PartMenuSelector } from '../components/PartMenuSelector'
 import { PartRadioButton } from '../components/PartRadioButton'
 
 export const TrainingSearch = () => {
@@ -16,9 +17,6 @@ export const TrainingSearch = () => {
   const [searchPartName, setSearchPartName] = useAtom(searchPartNameAtom)
   const [searchFilterRecordList, setSearchFilterRecordList] = useAtom(searchFilterRecordListAtom)
   const [searchNumberStr, setSearchNumberStr] = useAtom(searchNumberStrAtom)
-
-  // 選択された部位に基づいてメニューリストをフィルタリング
-  const filteredMenuList = menuDataList?.filter((menu) => menu.part_id === searchSelectedPartId) ?? []
 
   const getDayOfWeek = (dateString: string) => {
     const date = new Date(dateString)
@@ -43,44 +41,30 @@ export const TrainingSearch = () => {
 
   return (
     <div>
-      <div className="m-2 p-[10px]">
-        <div className="m-[5px] flex justify-center px-[5%]">
-          {partDataList.map((part) => (
-            <PartRadioButton
-              key={part.part_id}
-              name="search-part"
-              part={part}
-              selectedPartId={searchSelectedPartId}
-              onChange={(partId) => {
-                setSearchSelectedPartId(partId)
-                setSearchSelectedMenuName('')
-                setSearchPartName('')
-                setSearchNumberStr('')
-                setSearchFilterRecordList([])
-              }}
-            />
-          ))}
-        </div>
-        <div className="m-[5px] inline-block">
-          <select
-            className="h-[25px] w-auto text-center text-[1rem]"
-            value={searchSelectedMenuName}
-            onChange={(e) => setSearchSelectedMenuName(e.target.value)}
-          >
-            <option disabled value="">
-              選択してください
-            </option>
-            {filteredMenuList.map((menu) => (
-              <option key={menu.menu_id} value={menu.menu_name}>
-                {menu.menu_name}
-              </option>
-            ))}
-          </select>
-        </div>
+      <div className="mt-5">
+        <PartRadioButton
+          name="search-part"
+          partDataList={partDataList}
+          selectedPartId={searchSelectedPartId}
+          onChange={(partId) => {
+            setSearchSelectedPartId(partId)
+            setSearchSelectedMenuName('')
+            setSearchPartName('')
+            setSearchNumberStr('')
+            setSearchFilterRecordList([])
+          }}
+        />
+
+        <PartMenuSelector
+          menuDataList={menuDataList}
+          selectedPartId={searchSelectedPartId}
+          selectedMenuName={searchSelectedMenuName}
+          onMenuChange={setSearchSelectedMenuName}
+        />
 
         <div>
           <button
-            className="m-[15px] inline-block w-1/4 cursor-pointer border-2 border-[#007fff] bg-[#007fff] px-3 py-[6px] text-center text-[1rem] leading-[1em] text-white transition duration-300"
+            className="m-5 inline-block w-1/3 cursor-pointer rounded-[2cm] border-2 border-[#007fff] bg-[#007fff] px-4 py-2 text-center text-sm leading-[1em] text-white transition duration-300"
             onClick={handleSearch}
           >
             検索

@@ -11,7 +11,7 @@ export const TrainingRecord = () => {
   )
 
   return (
-    <div className="mx-[10px] my-5">
+    <div className="mx-3 my-5">
       <div
         className="mx-auto flex max-w-xl gap-2"
         role="tablist"
@@ -67,9 +67,9 @@ export const TrainingRecord = () => {
                 >
                   {record.menu_master.menu_name}
                 </div>
-                <div className="flex flex-col items-center gap-[5px] p-[5px]">
+                <div className="flex flex-col items-center gap-1.25 p-1.25">
                   {record.set_detail.map(set => (
-                    <div key={set.current_set} className="flex items-center gap-[50px]">
+                    <div key={set.current_set} className="flex items-center gap-12.5">
                       <div>{set.current_set}セット</div>
                       <div>{set.weight}kg x {set.reps}回</div>
                     </div>
@@ -79,7 +79,7 @@ export const TrainingRecord = () => {
             ))}
           </div>
         ) : (
-          <p className="p-4">本日の記録はありません。</p>
+          <p className="p-4 text-sm">本日の記録はありません。</p>
         )}
       </div>
     </div>

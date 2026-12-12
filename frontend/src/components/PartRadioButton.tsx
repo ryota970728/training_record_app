@@ -2,39 +2,44 @@ import type { PartItem } from '../types/types'
 
 type Props = {
   name: string
-  part: PartItem
+  partDataList: PartItem[]
   selectedPartId: number
   onChange: (partId: number) => void
 }
 
-export const PartRadioButton = ({ name, part, selectedPartId, onChange }: Props) => {
-  const isSelected = selectedPartId === part.part_id
+export const PartRadioButton = ({ name, partDataList, selectedPartId, onChange }: Props) => (
+  <div className="mx-auto flex w-max min-w-full flex-nowrap justify-center gap-1.5 overflow-x-auto">
+    {partDataList.map((part) => {
+      const isSelected = selectedPartId === part.part_id
 
-  return (
-    <label
-      className={`flex min-w-[3rem] cursor-pointer select-none items-center justify-center border p-1 mb-[5px] text-center text-[1.3rem] transition-all duration-200 ${
-        isSelected ? 'font-bold text-white' : ''
-      }`}
-      style={
-        isSelected
-          ? {
-              backgroundColor: part.part_color,
-              borderColor: part.part_color
-            }
-          : undefined
-      }
-    >
-      <input
-        type="radio"
-        name={name}
-        value={part.part_id}
-        checked={isSelected}
-        onChange={() => onChange(part.part_id)}
-        className="hidden"
-      />
-      {part.part_name}
-    </label>
-  )
-}
+      return (
+        <label
+          key={part.part_id}
+          className={`flex shrink-0 cursor-pointer select-none items-center justify-center rounded-full border px-3 py-1 text-center text-sm whitespace-nowrap transition-all duration-200 ${
+            isSelected ? 'font-bold text-white' : ''
+          }`}
+          style={
+            isSelected
+              ? {
+                  backgroundColor: part.part_color,
+                  borderColor: part.part_color
+                }
+              : undefined
+          }
+        >
+          <input
+            type="radio"
+            name={name}
+            value={part.part_id}
+            checked={isSelected}
+            onChange={() => onChange(part.part_id)}
+            className="hidden text-sm"
+          />
+          {part.part_name}
+        </label>
+      )
+    })}
+  </div>
+)
 
 export default PartRadioButton
