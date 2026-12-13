@@ -44,7 +44,7 @@ export const TrainingReference = () => {
                 >
                   {/* 部位 */}
                   <div
-                    className="col-[1/2]"
+                    className="col-[1/2] rounded-full py-1 text-center"
                     style={{ backgroundColor: record.part_master.part_color, color: '#FFFFFF' }}
                   >
                     {record.part_master.part_name}

@@ -9,13 +9,13 @@ export const Layout = () => {
         <Header />
       </div>
 
-      {/* 上部：5vh固定。下部：9vh固定 */}
-      <main className="flex-1 pt-[5vh] pb-[9vh]">
+      {/* 上部：5vh固定。下部：8vh固定 */}
+      <main className="flex-1 pt-[5vh] pb-[8vh]">
         <Outlet />
       </main>
 
       {/* 下部：7vh固定 */}
-      <div className="fixed bottom-3 left-3 right-3 z-10 h-[7vh] overflow-hidden rounded-3xl shadow-[0_4px_16px_rgba(139,30,30,0.18)]">
+      <div className="fixed bottom-1 left-3 right-3 z-10 h-[7vh] overflow-hidden rounded-3xl border border-[#d1d5db]">
         <Footer />
       </div>
     </div>

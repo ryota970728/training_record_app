@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
-import closeIcon from '../assets/close.svg'
-import menuIcon from '../assets/menu.svg'
 import { useAuth } from '../features/auth/useAuth'
+import { CloseIcon, MenuIcon } from './Icons'
 
 const pageTitles: Record<string, string> = {
   '/training-home': 'ホーム',
@@ -73,7 +72,7 @@ export const Header = () => {
           type="button"
           onClick={() => setIsMenuOpen(true)}
         >
-          <img src={menuIcon} alt="" aria-hidden="true" className="h-8 w-8 brightness-0 invert" />
+          <MenuIcon className="h-8 w-8 text-white" />
         </button>
       </div>
 
@@ -98,7 +97,7 @@ export const Header = () => {
             menuButtonRef.current?.focus()
           }}
         >
-          <img src={closeIcon} alt="" aria-hidden="true" className="h-8 w-8" />
+          <CloseIcon className="h-8 w-8 text-[#2c3e50]" />
         </button>
 
         <div className="flex flex-col items-center gap-4 px-4">

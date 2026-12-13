@@ -12,10 +12,7 @@ import { getLocalDateString } from '../utils/date'
 import { WeightSets, type WeightSetValue } from './WeightSets'
 import { PartMenuSelector } from './PartMenuSelector'
 import { PartRadioButton } from './PartRadioButton'
-
-import copyImg from '../assets/copy.png'
-import plusImg from '../assets/plus.svg'
-import minusImg from '../assets/minus.svg'
+import { CopyIcon, MinusIcon, PlusIcon } from './Icons'
 
 export const RecordForm = () => {
   // 部位リスト、メニューリスト
@@ -137,38 +134,23 @@ export const RecordForm = () => {
           className="flex h-10 w-10 cursor-pointer items-center justify-center border-0 bg-white p-0"
           aria-label="セットを減らす"
         >
-          <img
-            src={minusImg}
-            alt=""
-            aria-hidden="true"
-            className="h-10 w-10 object-contain"
-            style={{
-              filter: 'brightness(0) saturate(100%) invert(24%) sepia(88%) saturate(2637%) hue-rotate(342deg) brightness(97%) contrast(95%)',
-            }}
-          />
+          <MinusIcon className="h-10 w-10 text-[#df5656]" />
         </button>
         <button
           type="button"
           onClick={handleCopy}
-          className="h-10 w-10 cursor-pointer border-0 bg-white bg-contain bg-center bg-no-repeat p-0"
-          style={{ backgroundImage: `url(${copyImg})` }}
+          className="flex h-10 w-10 cursor-pointer items-center justify-center border-0 bg-white p-0 text-gray-500"
           aria-label="前のセットをコピー"
-        />
+        >
+          <CopyIcon className="h-10 w-10" />
+        </button>
         <button
           type="button"
           onClick={handleAddSet}
           className="flex h-10 w-10 cursor-pointer items-center justify-center border-0 bg-white p-0"
           aria-label="セットを増やす"
         >
-          <img
-            src={plusImg}
-            alt=""
-            aria-hidden="true"
-            className="h-10 w-10 object-contain"
-            style={{
-              filter: 'brightness(0) saturate(100%) invert(61%) sepia(13%) saturate(1830%) hue-rotate(71deg) brightness(95%) contrast(88%)',
-            }}
-          />
+          <PlusIcon className="h-10 w-10 text-[#74a95f]" />
         </button>
       </div>
 
